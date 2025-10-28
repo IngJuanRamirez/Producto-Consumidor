@@ -128,7 +128,7 @@ class Productor(threading.Thread):
                 empty.acquire()
                 mutex.acquire()
 
-                self.estado = "Dentro del contenedor, produciendo... 🏭"
+                self.estado = "Dentro del contenedor, produciendo..."
                 imprimir_estado_global(self.stdscr, self.estado, consumidor.get_estado())
                 buffer[in_index] = '■'
                 in_index = (in_index + 1) % CAPACIDAD_BUFFER
@@ -170,7 +170,7 @@ class Consumidor(threading.Thread):
                 full.acquire()
                 mutex.acquire()
                 
-                self.estado = "Dentro del contenedor, consumiendo... 🛒"
+                self.estado = "Dentro del contenedor, consumiendo..."
                 buffer[out_index] = '-'
                 out_index = (out_index + 1) % CAPACIDAD_BUFFER
                 time.sleep(random.uniform(0.5, 1.5))
@@ -205,6 +205,8 @@ def main(stdscr):
             empty.release()
             full.release()
     
+        time.sleep(0.03)
+
     productor.join()
     consumidor.join()
 
